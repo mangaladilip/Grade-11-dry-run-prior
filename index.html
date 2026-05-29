@@ -3,18 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <style>
-        body { font-family: 'outfit', sans-serif; background: #f2f1e8; padding: 20px; height: 100vh; margin: 0; display: flex; align-items: center; justify-content: center; }
-        .quiz-container { width: 100%; max-width: 800px; background: white; padding: 40px; border-radius: 16px; border-left: 8px solid #724b9e; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
-        h2 { color: #724b9e; font-size: 28px; margin-bottom: 20px; }
-        code { background: #f8fafc; padding: 4px 8px; border-radius: 4px; font-family: 'courier new', monospace; font-size: 22px; display: block; margin: 20px 0; }
+        /* remove default margins and force full page height */
+        body { 
+            font-family: 'outfit', sans-serif; 
+            background: #f2f1e8; 
+            margin: 0; 
+            height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 26px; /* enforced base size */
+        }
+        
+        /* 20px padding constraint on container */
+        .quiz-container { 
+            width: 100%; 
+            height: 100%;
+            background: white; 
+            padding: 20px; 
+            box-sizing: border-box;
+            border-left: 8px solid #724b9e; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h2 { color: #724b9e; font-size: 32px; margin: 0 0 20px 0; }
+        code { background: #f8fafc; padding: 10px; border-radius: 4px; font-family: 'courier new', monospace; font-size: 26px; display: block; margin: 20px 0; }
+        
         .options { display: grid; gap: 15px; }
-        button { padding: 15px; font-size: 20px; border: 2px solid #724b9e; background: white; cursor: pointer; border-radius: 8px; transition: 0.2s; font-weight: 600; text-align: left; }
+        button { 
+            padding: 15px; 
+            font-size: 26px; 
+            border: 2px solid #724b9e; 
+            background: white; 
+            cursor: pointer; 
+            border-radius: 8px; 
+            transition: 0.2s; 
+            font-weight: 600; 
+            text-align: left; 
+        }
+        
         button:hover { background: #f0eaf9; }
         button.correct { background: #eaf5ec; border-color: #10b981; }
         button.wrong { background: #fdf0f3; border-color: #e11d48; }
+        
         #feedback-area { margin-top: 20px; text-align: center; }
-        #feedback-text { font-size: 22px; font-weight: 700; height: 30px; }
-        #explanation { font-size: 18px; color: #475569; margin-top: 10px; font-style: italic; }
+        #feedback-text { font-size: 26px; font-weight: 700; height: 30px; }
+        #explanation { font-size: 24px; color: #475569; margin-top: 10px; font-style: italic; }
     </style>
 </head>
 <body>
