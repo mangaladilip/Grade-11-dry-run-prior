@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: 'outfit', sans-serif; background: #f2f1e8; padding: 20px; height: 100vh; margin: 0; display: flex; align-items: center; justify-content: center; }
+        .quiz-container { width: 100%; max-width: 800px; background: white; padding: 40px; border-radius: 16px; border-left: 8px solid #724b9e; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        h2 { color: #724b9e; font-size: 28px; margin-bottom: 20px; }
+        code { background: #f8fafc; padding: 4px 8px; border-radius: 4px; font-family: 'courier new', monospace; font-size: 22px; display: block; margin: 20px 0; }
+        .options { display: grid; gap: 15px; }
+        button { padding: 15px; font-size: 20px; border: 2px solid #724b9e; background: white; cursor: pointer; border-radius: 8px; transition: 0.2s; font-weight: 600; text-align: left; }
+        button:hover { background: #f0eaf9; }
+        button.correct { background: #eaf5ec; border-color: #10b981; }
+        button.wrong { background: #fdf0f3; border-color: #e11d48; }
+        #feedback-area { margin-top: 20px; text-align: center; }
+        #feedback-text { font-size: 22px; font-weight: 700; height: 30px; }
+        #explanation { font-size: 18px; color: #475569; margin-top: 10px; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container" id="quiz">
+    <div id="question-area">
+        <h2 id="q-text">Loading...</h2>
+        <code id="q-code"></code>
+        <div class="options" id="options"></div>
+        <div id="feedback-area">
+            <div id="feedback-text"></div>
+            <div id="explanation"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "What will be the output of the following code?",
+            code: "for i in range(1, 4): print(i)",
+            o: ["a) 0 1 2 3", "b) 1 2 3 4", "c) 1 2 3", "d) 0 1 2"],
+            correct: 2,
+            exp: "The range function range(start, stop) excludes the stop value, so it stops at 3."
+        },
+        {
+            q: "What causes an infinite loop in a while statement?",
+            code: "",
+            o: ["a) The condition is false", "b) The loop variable is never updated", "c) The body has multiple statements", "d) Range function is used"],
+            correct: 1,
+            exp: "If the loop variable is not updated, the condition remains true indefinitely."
+        }
+    ];
+
+    let currentq = 0;
+
+    function loadq() {
+        const data = questions[currentq];
+        document.getElementById('q-text').innerText = (currentq + 1) + ". " + data.q;
+        document.getElementById('q-code').innerText = data.code;
+        document.getElementById('feedback-text').innerText = "";
+        document.getElementById('explanation').innerText = "";
+        const optdiv = document.getElementById('options');
+        optdiv.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            let btn = document.createElement('button');
+            btn.innerText = opt;
+            btn.onclick = function() { check(i, this); };
+            optdiv.appendChild(btn);
+        });
+    }
+
+    function check(idx, btn) {
+        const data = questions[currentq];
+        const feedback = document.getElementById('feedback-text');
+        const explanation = document.getElementById('explanation');
+        
+        if(idx === data.correct) {
+            btn.className = 'correct';
+            feedback.innerText = "Correct!";
+            feedback.style.color = "#10b981";
+        } else {
+            btn.className = 'wrong';
+            feedback.innerText = "Incorrect.";
+            feedback.style.color = "#e11d48";
+        }
+        
+        explanation.innerText = data.exp;
+        document.querySelectorAll('.options button').forEach(b => b.disabled = true);
+        
+        setTimeout(function() {
+            currentq++;
+            if(currentq < questions.length) {
+                loadq();
+            } else {
+                document.getElementById('quiz').innerHTML = "<h2>Quiz complete!</h2>";
+            }
+        }, 3000);
+    }
+
+    loadq();
+</script>
+</body>
+</html>
